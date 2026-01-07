@@ -5,24 +5,22 @@ from flask import Flask, request, jsonify, render_template
 from werkzeug.utils import secure_filename
 from openai import OpenAI
 
-# Load environment variables
 load_dotenv()
 
-# OpenAI client
+
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 app = Flask(__name__)
 
-# Upload configuration
+
 UPLOAD_FOLDER = "uploads"
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "pdf"}
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
-# Create uploads folder if not exists
 if not os.path.exists(UPLOAD_FOLDER):
     os.makedirs(UPLOAD_FOLDER)
 
-# Store conversation
+
 conversation_text = ""
 
 def allowed_file(filename):
@@ -32,7 +30,7 @@ def allowed_file(filename):
 def home():
     return render_template("index.html")
 
-# ---------------- TEXT CHAT ----------------
+
 @app.route("/chat", methods=["POST"])
 def chat():
     global conversation_text
@@ -67,7 +65,7 @@ Assistant:
 
     return jsonify({"reply": reply})
 
-# ---------------- UPLOAD & ASSIST ----------------
+
 @app.route("/assist-from-file", methods=["POST"])
 def assist_from_file():
     global conversation_text
@@ -109,7 +107,7 @@ Assistant:
 
     return jsonify({"reply": reply})
 
-# ---------------- CLAIM SUMMARY ----------------
+
 @app.route("/summary")
 def summary():
     claim_id = str(uuid.uuid4())[:8]
