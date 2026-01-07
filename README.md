@@ -33,3 +33,6 @@ Unique claim ID
 AI-generated insurance claim summary
 
 <img width="1918" height="1022" alt="Screenshot 2026-01-07 113836" src="https://github.com/user-attachments/assets/f9303a31-d25a-44e4-b9f0-c90b7fe2278a" />
+
+<img width="1912" height="993" alt="Screenshot 2026-01-07 123104" src="https://github.com/user-attachments/assets/866b9cb4-f8a9-4d8c-9d49-39a93dbab7f2" />
+
